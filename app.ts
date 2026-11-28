@@ -291,3 +291,169 @@ logAnythingGeneric('hello');
 
 // Time -> 1:40:00
 
+
+interface HasAge{
+    age: number;
+}
+
+
+function getOldest<T extends HasAge>(people: T[]): T{
+     return people.sort((a,b) => b.age -a.age)[0];
+}
+
+const people = [{age: 30}, {age: 20}, {age: 40}];
+
+interface player {
+    name: string;
+    age: number;
+}
+
+const players: player[] = [
+{name: 'Ashish', age: 30}
+, {name: 'John', age: 20}, 
+{name: 'Doe', age: 40}
+];
+
+
+//Assertion mtlb ki aap type ko force kar rahe ho ki ye type hai, chahe wo type match kare ya na kare.
+const oldestPlayer = getOldest(players) as player;
+
+// console.log(getOldest(people));
+
+const person = getOldest(players);
+
+//Generic ke sath aap type ko force kar sakte ho ki ye type hai, chahe wo type match kare ya na kare.
+
+person.age;
+
+
+//one more example of generics
+
+
+interface IPost {
+  title: string;
+  id: number;
+  description: string;
+}
+
+interface IUser {
+  name: string;
+  id: number;
+  email: string;
+}
+
+
+const fetchPostData = async (url: string): Promise<IPost[]> => {
+
+ const response = await fetch(`http://example.com${path}`);
+
+ return response.json();
+
+}
+
+
+const fetchUserData = async (path: string): Promise<IUser[]> => {
+
+ const response = await fetch(`http://example.com${path}`);
+
+ return response.json();
+
+}
+
+
+
+//  iske madad se ham ek hi function me alag alag type ke data ko fetch kar sakte hai, aur type ko force kar sakte hai ki ye type hai, chahe wo type match kare ya na kare.
+//Generic kahte hai 
+const fetchData = async <ResultType>(path: string): Promise<ResultType> => {
+
+  const response = await fetch(`http://example.com${path}`);
+
+ return response.json();
+
+}
+
+
+(async ()=>{
+     
+  // const posts = await fetchPostData('/posts');
+
+  // posts[0].; // ye title property exist karti hai ya nahi ye pata nhi hai, isliye typescript error dega
+
+  const users = await fetchUserData('/users');
+
+  // users[0].; // ye name property exist karti hai ya nahi ye pata nhi hai, isliye typescript error dega
+
+  const data1 = await fetchData<IUser[]>('/data');
+
+  const data2 = await fetchData<IPost[]>('/data');
+
+  // users[0].
+   }
+)();  
+
+
+
+
+interface ICredential {
+  username: string;
+  password: string;
+  isAdmin?: boolean; // optional property mtlb tum isko use kar sakte ho ya nahi bhi kar sakte ho
+}
+
+
+// Structural Typing or Duck Typing
+// ye mtlb hota hai ki agar ek object me same properties hai to wo same type ka object hai, chahe wo alag alag naam ke object ho.
+
+function logins(credentials: ICredential): boolean{
+
+  console.log(credentials);
+
+  return true;
+}
+
+
+const users = {
+  username: 'ashish',
+  password: 'aaaaa',
+  isAdmin: true,
+}
+
+logins(users);
+
+
+//example --> 2
+
+interface IAuth {
+  username: string;
+
+  password: string;
+
+  login(username: string, password: string): boolean;
+
+}
+
+const auth: IAuth = {
+  username: 'ashish',
+  password: 'aaaaa',
+  
+  
+  login (username: string, password: string){
+    // aab yaha par aapko username aur password ko check karna hoga ki wo match karte hai ya nahi, agar match karte hai to true return karna hoga, warna false return karna hoga.
+    //agar kuch return nhi karenge to error dega ki function ka return type boolean hai, to aapko true ya false return karna hoga.
+    return true;
+  }
+}
+
+
+
+
+
+//Inference  
+// kya hota hai ki typescript automatically type ko infer kar leta hai, mtlb ki agar aap variable ko assign karte ho to typescript automatically uska type ko infer kar leta hai.
+
+
+
+let num1 = 1;  // yeha ham asign '1' mtlb number kiye hai to samjh typescript samjh jayegi ki ye number type ka variable hai
+let num2 = 'Coders'; // yeha ham asign 'Coders' mtlb string kiye hai to samjh typescript samjh jayegi ki ye string type ka variable hai
+
+// Time --> 2:19:00
